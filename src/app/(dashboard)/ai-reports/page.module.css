@@ -1,0 +1,86 @@
+/* ═══════════════════════════════════════════════════
+   page.module.css — AI reports page
+   ═══════════════════════════════════════════════════ */
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Header Area */
+.headerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.titleGroup h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.titleGroup p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.generateBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--color-primary), #2563EB);
+  color: #fff;
+  font-family: var(--font-inter);
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 2px 12px rgba(59, 130, 246, 0.3);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  white-space: nowrap;
+}
+
+.generateBtn:hover {
+  box-shadow: 0 4px 20px rgba(59, 130, 246, 0.45);
+  transform: translateY(-1px);
+}
+
+/* Asymmetrical Layout Grid */
+.layoutGrid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* Sub-grid of cards in the 2/3 column */
+.insightsSubgrid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Responsive Scaling */
+@media (max-width: 992px) {
+  .layoutGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .headerRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .generateBtn {
+    width: 100%;
+    justify-content: center;
+  }
+}

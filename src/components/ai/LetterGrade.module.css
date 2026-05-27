@@ -1,0 +1,116 @@
+/* ═══════════════════════════════════════════════════
+   LetterGrade.module.css — Large AI Performance Grade
+   ═══════════════════════════════════════════════════ */
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-elevated);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 3rem 2rem;
+  box-shadow: var(--shadow-md);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  min-height: 380px;
+}
+
+/* Glass Orb Glow Behind the Grade */
+.container::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glowProfit::before {
+  background-color: var(--color-profit);
+}
+
+.glowWarning::before {
+  background-color: var(--color-warning);
+}
+
+.glowLoss::before {
+  background-color: var(--color-loss);
+}
+
+.title {
+  font-family: var(--font-inter);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  letter-spacing: 0.08em;
+  margin-bottom: 1.5rem;
+  z-index: 1;
+}
+
+.letter {
+  font-family: var(--font-inter);
+  font-size: 8rem;
+  font-weight: 800;
+  line-height: 1;
+  margin: 0;
+  z-index: 1;
+  user-select: none;
+}
+
+.gradeProfit {
+  color: var(--color-profit);
+  text-shadow: 0 0 40px rgba(16, 185, 129, 0.45);
+}
+
+.gradeWarning {
+  color: var(--color-warning);
+  text-shadow: 0 0 40px rgba(245, 158, 11, 0.45);
+}
+
+.gradeLoss {
+  color: var(--color-loss);
+  text-shadow: 0 0 40px rgba(239, 68, 68, 0.45);
+}
+
+.scoreRow {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-top: 1.5rem;
+  z-index: 1;
+}
+
+.scoreVal {
+  font-family: var(--font-space);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.scoreMax {
+  font-family: var(--font-space);
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.trend {
+  font-family: var(--font-inter);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 8px;
+  z-index: 1;
+}

@@ -1,0 +1,95 @@
+.leaderboard { animation: fadeIn 0.3s ease-out; }
+
+.podium {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.podiumCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 28px 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  transition: all var(--transition-base);
+  animation: fadeIn 0.5s ease-out forwards;
+  position: relative;
+  overflow: hidden;
+}
+
+.podiumCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+}
+
+.gold::before { background: linear-gradient(90deg, #FFD700, #FFA500); }
+.silver::before { background: linear-gradient(90deg, #C0C0C0, #E0E0E0); }
+.bronze::before { background: linear-gradient(90deg, #CD7F32, #B87333); }
+
+.podiumCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+}
+
+.podiumMedal { font-size: 1.5rem; }
+
+.podiumAvatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.podiumName { font-size: 1rem; font-weight: 700; }
+.podiumPnl { font-size: 1.25rem; font-weight: 700; color: var(--accent-green); font-variant-numeric: tabular-nums; }
+
+.podiumStats {
+  display: flex;
+  gap: 16px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+.podiumStats div { display: flex; align-items: center; gap: 4px; }
+
+.userRow { background: var(--accent-blue-dim) !important; }
+
+.rankBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 28px;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+.tableAvatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .podium { grid-template-columns: 1fr; }
+}

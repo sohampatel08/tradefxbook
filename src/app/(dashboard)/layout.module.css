@@ -1,0 +1,58 @@
+/* ═══════════════════════════════════════════════════
+   layout.module.css — Dashboard Shell Wrapper
+   ═══════════════════════════════════════════════════ */
+
+.shell {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg-base);
+}
+
+.main {
+  flex: 1;
+  margin-left: 260px;
+  padding-top: 72px;
+  min-height: 100vh;
+  position: relative;
+}
+
+.contentArea {
+  padding: 2rem;
+  max-width: 1440px;
+  width: 100%;
+}
+
+/* Subtle ambient gradient behind content for depth */
+.main::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 260px;
+  right: 0;
+  height: 260px;
+  background: radial-gradient(
+    ellipse 60% 50% at 50% 0%,
+    rgba(59, 130, 246, 0.04),
+    transparent
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.contentArea {
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── Responsive ────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .main {
+    margin-left: 0;
+  }
+  .main::before {
+    left: 0;
+  }
+  .contentArea {
+    padding: 1.25rem;
+  }
+}

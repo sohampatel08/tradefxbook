@@ -1,0 +1,161 @@
+/* ═══════════════════════════════════════════════════
+   MetricCard.module.css — Reusable KPI Card
+   ═══════════════════════════════════════════════════ */
+
+.card {
+  position: relative;
+  background: var(--bg-surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  overflow: hidden;
+  cursor: default;
+  /* Framer Motion handles transform — CSS handles the rest */
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Top accent stripe — hidden until hover */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.profitGlow::before {
+  background: linear-gradient(90deg, var(--color-profit), #34D399);
+}
+
+.lossGlow::before {
+  background: linear-gradient(90deg, var(--color-loss), #F87171);
+}
+
+.neutralGlow::before {
+  background: linear-gradient(90deg, var(--color-primary), var(--accent-purple));
+}
+
+/* Hover glow variations — activated by JS className toggle via Framer onHoverStart */
+.card:hover::before {
+  opacity: 1;
+}
+
+.card:hover.profitGlow {
+  border-color: rgba(16, 185, 129, 0.18);
+  box-shadow: 0 8px 32px rgba(16, 185, 129, 0.08);
+}
+
+.card:hover.lossGlow {
+  border-color: rgba(239, 68, 68, 0.18);
+  box-shadow: 0 8px 32px rgba(239, 68, 68, 0.08);
+}
+
+.card:hover.neutralGlow {
+  border-color: rgba(59, 130, 246, 0.18);
+  box-shadow: 0 8px 32px rgba(59, 130, 246, 0.08);
+}
+
+/* ─── Header Row (Icon + Title) ─────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.title {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-family: var(--font-space);
+}
+
+.iconWrap {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.iconProfit {
+  composes: iconWrap;
+  background: rgba(16, 185, 129, 0.10);
+  color: var(--color-profit);
+}
+
+.iconLoss {
+  composes: iconWrap;
+  background: rgba(239, 68, 68, 0.10);
+  color: var(--color-loss);
+}
+
+.iconNeutral {
+  composes: iconWrap;
+  background: rgba(59, 130, 246, 0.10);
+  color: var(--color-primary);
+}
+
+/* ─── Value ─────────────────────────────────────────── */
+.value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  font-family: var(--font-space);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+/* ─── Trend Row ─────────────────────────────────────── */
+.trendRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.trendBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono);
+}
+
+.trendUp {
+  composes: trendBadge;
+  color: var(--color-profit);
+  background: rgba(16, 185, 129, 0.10);
+}
+
+.trendDown {
+  composes: trendBadge;
+  color: var(--color-loss);
+  background: rgba(239, 68, 68, 0.10);
+}
+
+.trendLabel {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* ─── Subtitle ──────────────────────────────────────── */
+.subtitle {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}

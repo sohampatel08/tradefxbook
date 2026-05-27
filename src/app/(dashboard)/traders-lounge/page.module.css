@@ -1,0 +1,32 @@
+/* ═══════════════════════════════════════════════════
+   page.module.css — Traders Lounge View
+   ═══════════════════════════════════════════════════ */
+
+.container {
+  padding: 1.5rem;
+  height: calc(100vh - var(--header-height, 60px) - 3rem); /* Strict height containment */
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.loungeGrid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 20px;
+  height: 100%;
+  min-height: 0; /* Critical: allows children to shrink and scroll */
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .container {
+    height: auto; /* Stack content naturally on smaller viewports */
+  }
+
+  .loungeGrid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    height: auto;
+  }
+}

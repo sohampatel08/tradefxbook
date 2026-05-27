@@ -1,0 +1,104 @@
+/* ═══════════════════════════════════════════════════
+   InsightCard.module.css — Behavioral Insight Cards
+   ═══════════════════════════════════════════════════ */
+
+.card {
+  background: var(--bg-surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+/* Card Type Specific Borders */
+.borderStrength {
+  border-left: 4px solid var(--color-profit);
+}
+
+.borderWeakness {
+  border-left: 4px solid var(--color-warning);
+}
+
+.borderBlindspot {
+  border-left: 4px solid var(--color-loss);
+}
+
+/* Header Info */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.iconStrength {
+  color: var(--color-profit);
+}
+
+.iconWeakness {
+  color: var(--color-warning);
+}
+
+.iconBlindspot {
+  color: var(--color-loss);
+}
+
+.title {
+  font-family: var(--font-inter);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Items List */
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.listItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-family: var(--font-inter);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.bullet {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-top: 7px;
+  flex-shrink: 0;
+}
+
+.bulletStrength {
+  background-color: var(--color-profit);
+}
+
+.bulletWeakness {
+  background-color: var(--color-warning);
+}
+
+.bulletBlindspot {
+  background-color: var(--color-loss);
+}

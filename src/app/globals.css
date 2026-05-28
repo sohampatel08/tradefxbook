@@ -232,13 +232,13 @@ a:hover { color: #60A5FA; }
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--accent-blue), #2563EB);
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
   color: #fff;
-  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+  box-shadow: 0 2px 10px rgba(0, 242, 255, 0.25);
 }
 .btn-primary:hover {
-  background: linear-gradient(135deg, #60A5FA, var(--accent-blue));
-  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.4);
+  background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+  box-shadow: 0 4px 18px rgba(168, 85, 247, 0.45);
   transform: translateY(-1px);
 }
 
@@ -620,9 +620,9 @@ textarea.input-field {
 }
 
 .tab.active {
-  background: var(--accent-blue);
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
   color: #fff;
-  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+  box-shadow: 0 2px 8px rgba(0, 242, 255, 0.25);
 }
 
 .tab:not(.active):hover {

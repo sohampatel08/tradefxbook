@@ -1,14 +1,16 @@
 'use client';
 
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { Link2, Shield, Lock, WifiOff, Plus, Loader2, Upload, AlertCircle, CheckCircle } from 'lucide-react';
 import { useAuth } from '@/lib/firebase/AuthContext';
-import { mockAccounts } from '@/lib/mock/data';
 import { formatCurrency } from '@/lib/utils/calculations';
 import { doc, setDoc, Timestamp } from 'firebase/firestore';
 import { db } from '@/lib/firebase/config';
+import { getAccounts } from '@/lib/firebase/firestore';
+import { simulateConnection, generateMockTrades } from '@/lib/mt4/connector';
 import { parseHtmlStatement, parseCsvStatement, convertToSchemaTrades } from '@/lib/utils/statementParser';
+import { BrokerAccount } from '@/lib/types/trade';
 import styles from './connect.module.css';
 
 const brokers = ['IC Markets', 'Pepperstone', 'FTMO', 'Exness', 'XM', 'FBS', 'Tickmill', 'FP Markets', 'RoboForex', 'Other'];
@@ -20,6 +22,10 @@ export default function ConnectPage() {
   // Tabs: 'api' or 'file'
   const [activeTab, setActiveTab] = useState<'api' | 'file'>('api');
   
+  // Dynamic connected accounts list
+  const [accounts, setAccounts] = useState<BrokerAccount[]>([]);
+  const [accountsLoading, setAccountsLoading] = useState(true);
+
   // API Sync Form State
   const [platform, setPlatform] = useState<'MT4' | 'MT5'>('MT5');
   const [broker, setBroker] = useState('');
@@ -35,6 +41,26 @@ export default function ConnectPage() {
   const [uploading, setUploading] = useState(false);
   const [uploadStatus, setUploadStatus] = useState<{ success: boolean; message: string } | null>(null);
 
+  // Fetch accounts from Firestore
+  const loadAccountsList = async () => {
+    if (!user) return;
+    try {
+      setAccountsLoading(true);
+      const fetched = await getAccounts(user.uid);
+      setAccounts(fetched);
+    } catch (err) {
+      console.error('Failed to load accounts list:', err);
+    } finally {
+      setAccountsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (user) {
+      loadAccountsList();
+    }
+  }, [user]);
+
   // Handle API Connection Submit
   const handleConnectAPI = async () => {
     if (!user) return;
@@ -44,32 +70,68 @@ export default function ConnectPage() {
     }
     setApiError(null);
     setConnecting(true);
+    setUploadStatus(null);
     
     try {
-      const res = await fetch('/api/sync/connect', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          userId: user.uid,
-          accountId: accountNumber,
-          server,
-          password,
-        }),
-      });
-      
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || 'Failed to establish broker link.');
+      // Step 1: Simulate connection network latency
+      const connectionResult = await simulateConnection(server, accountNumber, password);
+      if (!connectionResult.success) {
+        throw new Error(connectionResult.message || 'Broker connection failed.');
       }
-      
+
+      // Step 2: Generate 10 trades matching the schema in the client context
+      const generatedTrades = generateMockTrades(user.uid, accountNumber, 10);
+
+      // Step 3: Loop and save trades locally (signed by the authenticated client session)
+      for (const trade of generatedTrades) {
+        const tradeDocRef = doc(db, 'trades', trade.id);
+
+        await setDoc(tradeDocRef, {
+          ...trade,
+          openTime: trade.openTime,
+          closeTime: trade.closeTime,
+          createdAt: Timestamp.now(),
+          updatedAt: Timestamp.now(),
+        });
+      }
+
+      // Step 4: Write BrokerAccount to Firestore
+      const accountDocRef = doc(db, 'accounts', accountNumber);
+      const newAccount: Omit<BrokerAccount, 'id'> = {
+        userId: user.uid,
+        brokerName: broker,
+        accountNumber: accountNumber,
+        platform: platform,
+        serverAddress: server,
+        encryptedPassword: '***encrypted***',
+        balance: 10000.00,
+        equity: 10000.00,
+        currency: 'USD',
+        leverage: '1:500',
+        isConnected: true,
+        lastSyncAt: new Date(),
+        syncStatus: 'active',
+        createdAt: new Date(),
+      };
+
+      await setDoc(accountDocRef, {
+        ...newAccount,
+        id: accountNumber,
+        lastSyncAt: Timestamp.now(),
+        createdAt: Timestamp.now(),
+      });
+
       setUploadStatus({
         success: true,
-        message: `Successfully connected! Imported ${data.tradesImported} historical trades.`,
+        message: `Successfully connected! Imported ${generatedTrades.length} historical trades.`,
       });
       
+      // Reload accounts list
+      await loadAccountsList();
+
       setTimeout(() => {
         router.push('/dashboard');
-      }, 2000);
+      }, 1500);
     } catch (err: any) {
       setApiError(err.message || 'Connection failed.');
     } finally {
@@ -146,14 +208,38 @@ export default function ConnectPage() {
           count++;
         }
         
+        // Also register an account record for this import
+        const accountId = `import-${platformType.toLowerCase()}-${Date.now().toString().slice(-6)}`;
+        const accountDocRef = doc(db, 'accounts', accountId);
+        await setDoc(accountDocRef, {
+          id: accountId,
+          userId: user.uid,
+          brokerName: file.name.slice(0, 15),
+          accountNumber: 'Manual Import',
+          platform: platformType === 'manual' ? 'manual' : platformType,
+          serverAddress: 'Imported File',
+          encryptedPassword: '',
+          balance: 0,
+          equity: 0,
+          currency: 'USD',
+          leverage: 'N/A',
+          isConnected: true,
+          lastSyncAt: Timestamp.now(),
+          syncStatus: 'active',
+          createdAt: Timestamp.now(),
+        });
+
         setUploadStatus({
           success: true,
           message: `Successfully imported ${count} trades from your ${file.name} statement!`,
         });
         
+        // Reload list
+        await loadAccountsList();
+
         setTimeout(() => {
           router.push('/dashboard');
-        }, 2000);
+        }, 1500);
       } catch (err: any) {
         setUploadStatus({
           success: false,
@@ -195,6 +281,7 @@ export default function ConnectPage() {
           onClick={() => {
             setActiveTab('api');
             setUploadStatus(null);
+            setApiError(null);
           }}
         >
           Sync API (Automatic)
@@ -204,6 +291,7 @@ export default function ConnectPage() {
           onClick={() => {
             setActiveTab('file');
             setUploadStatus(null);
+            setApiError(null);
           }}
         >
           Upload Statement (Manual)
@@ -337,32 +425,49 @@ export default function ConnectPage() {
       <div style={{ marginTop: 32 }}>
         <h4 style={{ marginBottom: 16 }}>Connected Accounts</h4>
         <div className={styles.accountList}>
-          {mockAccounts.map(acc => (
-            <div key={acc.id} className={`glass-card-static ${styles.accountCard}`}>
-              <div className={styles.accountHeader}>
-                <div className="flex-row">
-                  <div className={styles.brokerIcon}>{acc.platform}</div>
-                  <div>
-                    <strong>{acc.brokerName}</strong>
-                    <p className="text-muted" style={{ fontSize: '0.8rem' }}>Account #{acc.accountNumber}</p>
+          {accountsLoading ? (
+            <div style={{ display: 'flex', justifyContent: 'center', padding: '20px', width: '100%' }}>
+              <Loader2 className={styles.spinning} size={24} style={{ color: 'var(--accent-blue)' }} />
+            </div>
+          ) : accounts.length === 0 ? (
+            <div className="text-secondary" style={{ padding: '24px', textAlign: 'center', fontSize: '0.9rem', gridColumn: '1 / -1', background: 'var(--bg-card)', borderRadius: 'var(--radius-lg)', border: '1px dashed var(--border-light)' }}>
+              No linked accounts found. Link your first broker account above to display sync connections.
+            </div>
+          ) : (
+            accounts.map(acc => {
+              const lastSync = acc.lastSyncAt 
+                ? ((acc.lastSyncAt as any).toDate ? (acc.lastSyncAt as any).toDate() : new Date(acc.lastSyncAt)) 
+                : new Date();
+              const minsAgo = Math.max(0, Math.floor((Date.now() - lastSync.getTime()) / 60000));
+              
+              return (
+                <div key={acc.id} className={`glass-card-static ${styles.accountCard}`}>
+                  <div className={styles.accountHeader}>
+                    <div className="flex-row">
+                      <div className={styles.brokerIcon}>{acc.platform}</div>
+                      <div>
+                        <strong>{acc.brokerName}</strong>
+                        <p className="text-muted" style={{ fontSize: '0.8rem' }}>Account #{acc.accountNumber}</p>
+                      </div>
+                    </div>
+                    <div className="live-indicator">
+                      {acc.isConnected ? <><div className="live-dot" /> Connected</> : <><WifiOff size={12} /> Disconnected</>}
+                    </div>
+                  </div>
+                  <div className={styles.accountStats}>
+                    <div><span className="text-muted">Balance</span><span className="text-mono" style={{ fontWeight: 600 }}>{formatCurrency(acc.balance)}</span></div>
+                    <div><span className="text-muted">Equity</span><span className="text-mono" style={{ fontWeight: 600 }}>{formatCurrency(acc.equity)}</span></div>
+                    <div><span className="text-muted">Leverage</span><span>{acc.leverage}</span></div>
+                    <div><span className="text-muted">Last Sync</span><span>{minsAgo === 0 ? 'Just now' : `${minsAgo} min ago`}</span></div>
+                  </div>
+                  <div className="flex-between" style={{ marginTop: 12 }}>
+                    <button className="btn btn-ghost btn-sm" onClick={loadAccountsList}>Sync Now</button>
+                    <button className="btn btn-ghost btn-sm" style={{ color: 'var(--accent-red)', borderColor: 'rgba(239,68,68,0.3)' }}>Disconnect</button>
                   </div>
                 </div>
-                <div className="live-indicator">
-                  {acc.isConnected ? <><div className="live-dot" /> Connected</> : <><WifiOff size={12} /> Disconnected</>}
-                </div>
-              </div>
-              <div className={styles.accountStats}>
-                <div><span className="text-muted">Balance</span><span className="text-mono" style={{ fontWeight: 600 }}>{formatCurrency(acc.balance)}</span></div>
-                <div><span className="text-muted">Equity</span><span className="text-mono" style={{ fontWeight: 600 }}>{formatCurrency(acc.equity)}</span></div>
-                <div><span className="text-muted">Leverage</span><span>{acc.leverage}</span></div>
-                <div><span className="text-muted">Last Sync</span><span>{Math.floor((Date.now() - new Date(acc.lastSyncAt).getTime()) / 60000)} min ago</span></div>
-              </div>
-              <div className="flex-between" style={{ marginTop: 12 }}>
-                <button className="btn btn-ghost btn-sm">Sync Now</button>
-                <button className="btn btn-ghost btn-sm" style={{ color: 'var(--accent-red)', borderColor: 'rgba(239,68,68,0.3)' }}>Disconnect</button>
-              </div>
-            </div>
-          ))}
+              );
+            })
+          )}
 
           {/* Add Another */}
           <div className={styles.addCard} onClick={() => setActiveTab('api')}>

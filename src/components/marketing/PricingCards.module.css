@@ -8,7 +8,7 @@
   flex-direction: column;
   align-items: center;
   gap: 3rem;
-  background: var(--bg-base);
+  background: var(--bg-primary);
 }
 
 .titleGroup {
@@ -58,9 +58,9 @@
 
 /* Highlights for Pro Tier */
 .cardHighlight {
-  border: 2px solid var(--color-primary);
-  box-shadow: 0 0 24px rgba(59, 130, 246, 0.2);
-  background: linear-gradient(180deg, var(--bg-surface) 0%, rgba(59, 130, 246, 0.03) 100%);
+  border: 2px solid var(--accent-cyan);
+  box-shadow: 0 0 24px var(--accent-cyan-glow);
+  background: linear-gradient(180deg, var(--bg-surface) 0%, var(--accent-cyan-dim) 100%);
 }
 
 .popularBadge {
@@ -68,16 +68,16 @@
   top: 0;
   left: 50%;
   transform: translate(-50%, -50%);
-  background: linear-gradient(135deg, var(--color-primary), #2563EB);
-  color: #fff;
-  font-family: var(--font-inter);
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-gold));
+  color: #0F172A;
+  font-family: var(--font-sans);
   font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   padding: 6px 16px;
   border-radius: var(--radius-full);
-  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+  box-shadow: 0 2px 8px var(--accent-cyan-glow);
 }
 
 .tierName {
@@ -148,25 +148,25 @@
 }
 
 .btnPrimary {
-  background: linear-gradient(135deg, var(--color-primary), #2563EB);
-  color: #fff;
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-gold));
+  color: #0F172A;
   border: none;
-  box-shadow: 0 2px 10px rgba(59, 130, 246, 0.35);
+  box-shadow: 0 2px 10px var(--accent-cyan-glow);
 }
 
 .btnPrimary:hover {
-  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.5);
+  box-shadow: 0 4px 16px rgba(0, 242, 255, 0.4), 0 2px 10px rgba(255, 215, 0, 0.3);
   transform: translateY(-1px);
 }
 
 .btnSecondary {
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   color: var(--text-primary);
 }
 
 .btnSecondary:hover {
-  background-color: rgba(255, 255, 255, 0.07);
+  background-color: var(--accent-cyan-dim);
   border-color: var(--border-light);
   transform: translateY(-1px);
 }

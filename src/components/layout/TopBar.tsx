@@ -1,13 +1,15 @@
 'use client';
 
-import { Search, Bell, TrendingUp, Target, Activity } from 'lucide-react';
+import { Search, Bell, TrendingUp, Target, Activity, Sun, Moon } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { mockUser } from '@/lib/mock/data';
 import { useAuth } from '@/lib/firebase/AuthContext';
+import { useTheme } from '@/components/common/ThemeProvider';
 import styles from './TopBar.module.css';
 
 export default function TopBar() {
   const { profile } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const stats = profile?.stats || mockUser.stats;
   const displayName = profile?.displayName || mockUser.displayName;
 
@@ -89,6 +91,18 @@ export default function TopBar() {
 
       {/* ── Right: Actions ───────────────────────────── */}
       <div className={styles.right}>
+        {/* Theme Toggle */}
+        <motion.button
+          className={styles.iconBtn}
+          aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          onClick={toggleTheme}
+          whileHover={{ y: -2, rotate: 15 }}
+          whileTap={{ scale: 0.9 }}
+          transition={{ type: 'spring' as const, stiffness: 400, damping: 25 }}
+        >
+          {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+        </motion.button>
+
         <motion.button
           className={styles.iconBtn}
           aria-label="Notifications"
@@ -107,3 +121,4 @@ export default function TopBar() {
     </header>
   );
 }
+

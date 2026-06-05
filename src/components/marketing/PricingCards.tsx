@@ -48,7 +48,7 @@ const TIERS: PricingTier[] = [
     features: [
       'Unlimited synced accounts',
       'AI-powered news impact analyzer',
-      'Interactive candlestick backtesting',
+
       'VIP lounge & direct mentor support',
     ],
     isPopular: false,

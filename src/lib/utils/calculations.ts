@@ -1,4 +1,4 @@
-import { Trade, SessionType, BacktestTrade, BacktestResults } from '../types/trade';
+import { Trade, SessionType } from '../types/trade';
 
 export function calculatePnL(openPrice: number, closePrice: number, lotSize: number, type: 'buy' | 'sell', pipValue: number = 10): number {
   const direction = type === 'buy' ? 1 : -1;
@@ -122,70 +122,7 @@ export function detectSession(time: Date): SessionType {
   return 'newyork';
 }
 
-export function calculateBacktestResults(trades: BacktestTrade[], initialBalance: number): BacktestResults {
-  const wins = trades.filter(t => t.pnl > 0);
-  const losses = trades.filter(t => t.pnl < 0);
-  const winRate = trades.length > 0 ? (wins.length / trades.length) * 100 : 0;
-  const grossProfit = wins.reduce((sum, t) => sum + t.pnl, 0);
-  const grossLoss = Math.abs(losses.reduce((sum, t) => sum + t.pnl, 0));
-  const profitFactor = grossLoss > 0 ? grossProfit / grossLoss : grossProfit > 0 ? Infinity : 0;
-  const avgWin = wins.length > 0 ? grossProfit / wins.length : 0;
-  const avgLoss = losses.length > 0 ? grossLoss / losses.length : 0;
-  const avgRiskReward = avgLoss > 0 ? avgWin / avgLoss : 0;
-  const netPnl = trades.reduce((sum, t) => sum + t.pnl, 0);
 
-  // Calculate equity curve for drawdown
-  let balance = initialBalance;
-  const equityCurve: number[] = [balance];
-  for (const trade of trades) {
-    balance += trade.pnl;
-    equityCurve.push(balance);
-  }
-  const { maxDrawdown, maxDrawdownPercent } = calculateDrawdown(equityCurve);
-
-  // Streaks
-  let currentWinStreak = 0, currentLoseStreak = 0;
-  let longestWinStreak = 0, longestLoseStreak = 0;
-  for (const trade of trades) {
-    if (trade.pnl > 0) {
-      currentWinStreak++; currentLoseStreak = 0;
-      longestWinStreak = Math.max(longestWinStreak, currentWinStreak);
-    } else {
-      currentLoseStreak++; currentWinStreak = 0;
-      longestLoseStreak = Math.max(longestLoseStreak, currentLoseStreak);
-    }
-  }
-
-  // Sharpe ratio
-  const returns = trades.map(t => t.pnl);
-  const avgReturn = returns.length > 0 ? returns.reduce((s, r) => s + r, 0) / returns.length : 0;
-  const variance = returns.length > 1 ? returns.reduce((s, r) => s + Math.pow(r - avgReturn, 2), 0) / (returns.length - 1) : 0;
-  const stdDev = Math.sqrt(variance);
-  const sharpeRatio = stdDev > 0 ? (avgReturn * Math.sqrt(252)) / stdDev : 0;
-
-  const expectancy = trades.length > 0
-    ? ((winRate / 100) * avgWin) - ((1 - winRate / 100) * avgLoss)
-    : 0;
-
-  return {
-    totalTrades: trades.length,
-    wins: wins.length,
-    losses: losses.length,
-    winRate,
-    profitFactor,
-    expectancy,
-    maxDrawdown,
-    maxDrawdownPercent,
-    sharpeRatio,
-    netPnl,
-    avgWin,
-    avgLoss,
-    avgRiskReward,
-    longestWinStreak,
-    longestLoseStreak,
-    finalBalance: initialBalance + netPnl,
-  };
-}
 
 export function formatCurrency(value: number, currency: string = 'USD'): string {
   return new Intl.NumberFormat('en-US', {

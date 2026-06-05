@@ -1,10 +1,12 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useRef, Suspense, lazy } from 'react';
 import { motion, useMotionValue, useTransform } from 'framer-motion';
 import { Zap, Play, Sparkles, TrendingUp, Brain, ShieldAlert, Award } from 'lucide-react';
 import Link from 'next/link';
 import styles from './LandingHero.module.css';
+
+const ParticleMesh = lazy(() => import('./ParticleMesh'));
 
 /* ─── Framer Motion Staggered Variants ──────────────── */
 const containerVariants = {
@@ -13,7 +15,7 @@ const containerVariants = {
     opacity: 1,
     transition: {
       staggerChildren: 0.15,
-      delayChildren: 0.1,
+      delayChildren: 0.2,
     },
   },
 };
@@ -55,7 +57,12 @@ export default function LandingHero() {
 
   return (
     <section className={styles.heroSection}>
-      {/* Dynamic Background Mesh Gradients */}
+      {/* Three.js Particle Background */}
+      <Suspense fallback={null}>
+        <ParticleMesh />
+      </Suspense>
+      
+      {/* Overlay gradient for text readability */}
       <div className={styles.meshGlow1} />
       <div className={styles.meshGlow2} />
       
@@ -157,8 +164,8 @@ export default function LandingHero() {
                   <svg viewBox="0 0 500 120" className={styles.svgChart}>
                     <defs>
                       <linearGradient id="chartGlow" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="var(--accent-blue)" stopOpacity="0.25" />
-                        <stop offset="100%" stopColor="var(--accent-blue)" stopOpacity="0.0" />
+                        <stop offset="0%" stopColor="var(--accent-cyan)" stopOpacity="0.25" />
+                        <stop offset="100%" stopColor="var(--accent-cyan)" stopOpacity="0.0" />
                       </linearGradient>
                     </defs>
                     <path
@@ -172,10 +179,10 @@ export default function LandingHero() {
                       strokeWidth="3"
                     />
                     {/* Glowing dots */}
-                    <circle cx="150" cy="90" r="4" fill="#60A5FA" />
-                    <circle cx="300" cy="50" r="4" fill="#3B82F6" />
-                    <circle cx="400" cy="20" r="4" fill="#60A5FA" />
-                    <circle cx="500" cy="10" r="5" fill="var(--color-primary)" />
+                    <circle cx="150" cy="90" r="4" fill="var(--accent-cyan)" />
+                    <circle cx="300" cy="50" r="4" fill="var(--accent-gold)" />
+                    <circle cx="400" cy="20" r="4" fill="var(--accent-cyan)" />
+                    <circle cx="500" cy="10" r="5" fill="var(--accent-gold)" />
                   </svg>
                 </div>
               </div>

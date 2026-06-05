@@ -1,4 +1,4 @@
-import { Trade, BrokerAccount, User, AIReport, ChatMessage, LeaderboardEntry, CandleData } from '../types/trade';
+import { Trade, BrokerAccount, User, AIReport, ChatMessage, LeaderboardEntry } from '../types/trade';
 
 // ─── Mock User ───────────────────────────────────────
 export const mockUser: User = {
@@ -262,8 +262,9 @@ export const mockLeaderboard: LeaderboardEntry[] = [
 ];
 
 // ─── Generate Mock Candle Data ───────────────────────
-export function generateMockCandles(symbol: string, count: number = 200): CandleData[] {
-  const candles: CandleData[] = [];
+type CandleDataMock = { time: number; open: number; high: number; low: number; close: number; volume: number };
+export function generateMockCandles(symbol: string, count: number = 200): CandleDataMock[] {
+  const candles: CandleDataMock[] = [];
   let basePrice = symbol.includes('EUR') ? 1.0850 : symbol.includes('GBP') ? 1.2700 : symbol.includes('XAU') ? 2340 : symbol.includes('BTC') ? 68000 : 19000;
   const volatility = symbol.includes('BTC') ? 200 : symbol.includes('XAU') ? 5 : symbol.includes('NAS') ? 30 : 0.0015;
   const startTime = Math.floor(Date.now() / 1000) - count * 3600;

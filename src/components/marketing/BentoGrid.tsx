@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   TrendingUp, Brain, Users, Award, ShieldAlert, 
-  HelpCircle, Calendar, Zap, AlertTriangle, Eye, X, BookOpen
+  Calendar, Zap, AlertTriangle, Eye, X, BookOpen
 } from 'lucide-react';
 import styles from './BentoGrid.module.css';
 
@@ -120,24 +120,7 @@ const FEATURES: FeatureItem[] = [
     gridSpan: 'span-1-1',
     accent: 'var(--accent-yellow)'
   },
-  {
-    id: 7,
-    title: 'Backtesting Sandbox',
-    category: 'SIMULATION',
-    description: 'Verify strategies manually on historical candlestick charts to check rules and risk-to-reward ratios.',
-    icon: <HelpCircle size={20} />,
-    screenshotUrl: 'https://lh3.googleusercontent.com/aida/ADBb0ujnpgFnxMGE1eY8DgYkZVo-WuuTgMwuW9Jx7pbP4jPvK4Q3hJjSgdMpy-Of5PQdWgd4O7cKfdcPvIpoRFaxSxwJELEAY97vl7AzlJH_w5_cdb7P4kP6uhhwSHUi9Sptov3j_xHA-g4ol6GCCrcoKfsg0dzK9U1IlXP8YmpDjizxOx1D2-0_sZGYPxkARiuRHZrerbuw0Tw-ayyy8TOy0KBVtZCHjSFHHQ8pVXHeuo23erfw0VB2cbLomovJ',
-    gridSpan: 'span-2-1',
-    badge: 'Pro & Elite',
-    accent: 'var(--accent-blue)',
-    mockComponent: (
-      <div className={styles.mockCandles}>
-        <div className={styles.candleGreen} style={{ height: '35px' }} />
-        <div className={styles.candleRed} style={{ height: '25px' }} />
-        <div className={styles.candleGreen} style={{ height: '45px' }} />
-      </div>
-    )
-  },
+
   {
     id: 8,
     title: 'News Impact Analyzer',

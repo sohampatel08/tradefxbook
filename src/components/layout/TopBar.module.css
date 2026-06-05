@@ -9,10 +9,10 @@
   right: 0;
   height: 72px;
   /* Glassmorphism surface */
-  background: rgba(15, 23, 42, 0.72);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border-bottom: 1px solid var(--glass-border);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -48,8 +48,8 @@
 .searchInput {
   width: 100%;
   padding: 9px 14px 9px 40px;
-  background: var(--bg-elevated);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   color: var(--text-primary);
   font-family: var(--font-inter);
@@ -64,9 +64,9 @@
 }
 
 .searchInput:focus {
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
-  background: rgba(11, 19, 38, 0.95);
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 0 3px var(--accent-cyan-dim);
+  background: var(--bg-tertiary);
 }
 
 .searchInput:focus ~ .searchIcon {
@@ -83,9 +83,9 @@
   font-weight: 500;
   color: var(--text-muted);
   padding: 2px 6px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--border-subtle);
   border-radius: 4px;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-input);
   pointer-events: none;
 }
 
@@ -101,8 +101,8 @@
   align-items: center;
   gap: 6px;
   padding: 6px 14px;
-  background: rgba(30, 41, 59, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-full);
   font-size: 0.72rem;
   color: var(--text-secondary);
@@ -180,7 +180,7 @@
   height: 38px;
   border-radius: var(--radius-md);
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-subtle);
   color: var(--text-secondary);
   display: flex;
   align-items: center;
@@ -190,9 +190,9 @@
 }
 
 .iconBtn:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--accent-cyan-dim);
   color: var(--text-primary);
-  border-color: rgba(255, 255, 255, 0.12);
+  border-color: var(--border-light);
 }
 
 .notifBadge {
@@ -203,7 +203,7 @@
   height: 7px;
   background: var(--color-loss);
   border-radius: 50%;
-  border: 1.5px solid var(--bg-base);
+  border: 1.5px solid var(--bg-primary);
 }
 
 /* ─── Avatar ────────────────────────────────────────── */
@@ -211,7 +211,7 @@
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent-purple), var(--color-primary));
+  background: linear-gradient(135deg, var(--accent-gold), var(--accent-cyan));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -225,8 +225,8 @@
 }
 
 .avatarBtn:hover {
-  border-color: rgba(139, 92, 246, 0.4);
-  box-shadow: 0 0 16px rgba(139, 92, 246, 0.2);
+  border-color: var(--accent-gold-glow);
+  box-shadow: 0 0 16px var(--accent-gold-glow);
 }
 
 /* ─── Responsive ────────────────────────────────────── */

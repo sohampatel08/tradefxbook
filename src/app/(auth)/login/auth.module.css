@@ -16,7 +16,14 @@
 .brandBg {
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, #0F172A 0%, #1E293B 40%, #0F172A 70%, #1a1040 100%);
+  background: linear-gradient(135deg, #080B16 0%, #0F1629 40%, #080B16 70%, #0c0a20 100%);
+  background-size: 200% 200%;
+  animation: authGradient 8s ease-in-out infinite;
+}
+
+@keyframes authGradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
 }
 
 .brandBg::after {
@@ -26,7 +33,7 @@
   left: 30%;
   width: 400px;
   height: 400px;
-  background: radial-gradient(circle, rgba(59, 130, 246, 0.2) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(0, 242, 255, 0.12) 0%, transparent 70%);
 }
 
 .brandContent { position: relative; z-index: 1; max-width: 400px; }
@@ -34,11 +41,11 @@
 .brandLogo { display: flex; align-items: center; gap: 10px; margin-bottom: 40px; }
 .logoIcon {
   width: 36px; height: 36px; border-radius: var(--radius-md);
-  background: linear-gradient(135deg, var(--accent-blue), #2563EB);
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-gold));
   display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 2px 12px rgba(59, 130, 246, 0.3);
+  box-shadow: 0 2px 12px var(--accent-cyan-glow);
 }
-.logoIcon span { font-size: 0.7rem; font-weight: 800; color: #fff; }
+.logoIcon span { font-size: 0.7rem; font-weight: 800; color: #0F172A; }
 .logoText { font-size: 1.1rem; font-weight: 700; }
 
 .brandTitle {
@@ -47,7 +54,7 @@
   line-height: 1.15;
   letter-spacing: -0.02em;
   margin-bottom: 16px;
-  background: linear-gradient(135deg, #fff, #94A3B8);
+  background: linear-gradient(135deg, #fff, var(--accent-gold));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -59,11 +66,11 @@
 .brandFeature {
   display: flex; align-items: center; gap: 6px;
   padding: 6px 14px;
-  background: var(--accent-blue-dim);
-  border: 1px solid rgba(59, 130, 246, 0.15);
+  background: var(--accent-cyan-dim);
+  border: 1px solid rgba(0, 242, 255, 0.15);
   border-radius: var(--radius-full);
   font-size: 0.8rem; font-weight: 500;
-  color: var(--accent-blue);
+  color: var(--accent-cyan);
 }
 
 .brandQuote {

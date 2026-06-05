@@ -158,7 +158,7 @@ export default function SettingsPage() {
               <div className={styles.upgradeCard}>
                 <div>
                   <strong>Upgrade to Elite</strong>
-                  <p className="text-muted" style={{ fontSize: '0.85rem' }}>Unlimited MT4/MT5 accounts, backtesting, AI news, Traders Lounge, VIP support</p>
+                  <p className="text-muted" style={{ fontSize: '0.85rem' }}>Unlimited MT4/MT5 accounts, AI news analysis, Traders Lounge, VIP support</p>
                 </div>
                 <button className="btn btn-primary">Upgrade — $79/mo</button>
               </div>

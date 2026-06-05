@@ -4,7 +4,7 @@
  * In production, this would connect via MQL5 Web API or broker APIs.
  */
 
-import { Trade, BrokerAccount, CandleData, TradeType, AssetType, SessionType, TradeSource } from '../types/trade';
+import { Trade, BrokerAccount, TradeType, AssetType, SessionType, TradeSource } from '../types/trade';
 import { detectSession } from '../utils/calculations';
 import { generateMockCandles } from '../mock/data';
 

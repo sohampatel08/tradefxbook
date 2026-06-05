@@ -14,7 +14,7 @@ export interface Plan {
   maxAccounts: number;
   tradeLimit: number | null; // null = unlimited
   hasAI: boolean;
-  hasBacktesting: boolean;
+
   hasLounge: boolean;
 }
 
@@ -29,7 +29,7 @@ export const PLANS: Plan[] = [
     maxAccounts: 1,
     tradeLimit: 15,
     hasAI: false,
-    hasBacktesting: false,
+
     hasLounge: false,
   },
   {
@@ -42,7 +42,7 @@ export const PLANS: Plan[] = [
     maxAccounts: 3,
     tradeLimit: null,
     hasAI: true,
-    hasBacktesting: false,
+
     hasLounge: true,
   },
   {
@@ -51,11 +51,11 @@ export const PLANS: Plan[] = [
     price: 6499,
     currency: 'INR',
     period: 'monthly',
-    features: ['Everything in Pro', 'Unlimited accounts', 'Backtesting engine', 'AI news analysis', 'Traders Lounge', 'VIP support'],
+    features: ['Everything in Pro', 'Unlimited accounts', 'AI news analysis', 'Traders Lounge', 'VIP support'],
     maxAccounts: Infinity,
     tradeLimit: null,
     hasAI: true,
-    hasBacktesting: true,
+
     hasLounge: true,
   },
 ];

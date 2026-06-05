@@ -9,7 +9,7 @@ export type PlanType = 'free' | 'pro' | 'elite';
 export type SyncStatus = 'active' | 'paused' | 'error';
 export type Severity = 'low' | 'medium' | 'high';
 export type ImpactType = 'positive' | 'negative' | 'neutral';
-export type BacktestTimeframe = '1m' | '5m' | '15m' | '30m' | '1h' | '4h' | '1d' | '1w';
+
 export type LeaderboardPeriod = 'daily' | 'weekly' | 'monthly';
 export type ChannelType = 'general' | 'traders_lounge' | 'signals' | 'dm';
 
@@ -106,53 +106,7 @@ export interface User {
   social: UserSocial;
 }
 
-export interface BacktestTrade {
-  id: string;
-  type: TradeType;
-  entryPrice: number;
-  exitPrice: number;
-  lotSize: number;
-  stopLoss: number;
-  takeProfit: number;
-  entryTime: Date;
-  exitTime: Date;
-  pnl: number;
-  pnlPips: number;
-}
 
-export interface BacktestResults {
-  totalTrades: number;
-  wins: number;
-  losses: number;
-  winRate: number;
-  profitFactor: number;
-  expectancy: number;
-  maxDrawdown: number;
-  maxDrawdownPercent: number;
-  sharpeRatio: number;
-  netPnl: number;
-  avgWin: number;
-  avgLoss: number;
-  avgRiskReward: number;
-  longestWinStreak: number;
-  longestLoseStreak: number;
-  finalBalance: number;
-}
-
-export interface Backtest {
-  id: string;
-  userId: string;
-  symbol: string;
-  timeframe: BacktestTimeframe;
-  startDate: Date;
-  endDate: Date;
-  strategyName: string;
-  initialBalance: number;
-  trades: BacktestTrade[];
-  results: BacktestResults;
-  status: 'running' | 'completed' | 'cancelled';
-  createdAt: Date;
-}
 
 export interface BlindSpot {
   type: string;
@@ -224,11 +178,4 @@ export interface LeaderboardEntry {
   date: string;
 }
 
-export interface CandleData {
-  time: number;
-  open: number;
-  high: number;
-  low: number;
-  close: number;
-  volume: number;
-}
+

@@ -20,6 +20,15 @@ const pageEntrance = {
   },
 };
 
+const sectionReveal = {
+  hidden: { opacity: 0, y: 40 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] as const },
+  },
+};
+
 /* ─── Component ─────────────────────────────────────── */
 export default function MarketingPage() {
   return (
@@ -51,7 +60,13 @@ export default function MarketingPage() {
       <LandingHero />
 
       {/* ── Supported Brokers Cloud ────────────────────── */}
-      <section className={styles.logoCloud}>
+      <motion.section
+        className={styles.logoCloud}
+        variants={sectionReveal}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-100px" }}
+      >
         <span className={styles.cloudTitle}>Synced Execution Platforms</span>
         <div className={styles.cloudLogos}>
           <span className={styles.brokerName}>MetaTrader 4</span>
@@ -59,16 +74,37 @@ export default function MarketingPage() {
           <span className={styles.brokerName}>cTrader</span>
           <span className={styles.brokerName}>TradingView</span>
         </div>
-      </section>
+      </motion.section>
 
-      {/* ── Bento Grid Showcase of 10 Prototypes ───────── */}
-      <BentoGrid />
+      {/* ── Bento Grid Showcase ─────────────────────────── */}
+      <motion.div
+        variants={sectionReveal}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-80px" }}
+      >
+        <BentoGrid />
+      </motion.div>
 
       {/* ── Interactive Live Demo ──────────────────────── */}
-      <InteractiveDemo />
+      <motion.div
+        variants={sectionReveal}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-80px" }}
+      >
+        <InteractiveDemo />
+      </motion.div>
 
       {/* ── Pricing Tiers ──────────────────────────────── */}
-      <PricingCards />
+      <motion.div
+        variants={sectionReveal}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-80px" }}
+      >
+        <PricingCards />
+      </motion.div>
 
       {/* ── Minimalist Footer ──────────────────────────── */}
       <footer className={styles.footer}>
@@ -92,7 +128,7 @@ export default function MarketingPage() {
         </div>
         <div className={styles.footerBottom}>
           <span className={styles.copyright}>
-            © {new Date().getFullYear()} TradeFXBook. All rights reserved. Made with Google Stitch.
+            © {new Date().getFullYear()} TradeFXBook. All rights reserved.
           </span>
           <div className={styles.legalLinks}>
             <a href="#">Privacy Policy</a>
@@ -103,3 +139,4 @@ export default function MarketingPage() {
     </motion.div>
   );
 }
+

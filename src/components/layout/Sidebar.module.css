@@ -8,8 +8,8 @@
   top: 0;
   bottom: 0;
   width: 260px;
-  background: var(--bg-surface);
-  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
   z-index: 100;
@@ -27,7 +27,7 @@
   align-items: center;
   gap: 12px;
   padding: 22px 20px 22px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid var(--border-subtle);
   flex-shrink: 0;
 }
 
@@ -35,12 +35,12 @@
   width: 38px;
   height: 38px;
   border-radius: var(--radius-md);
-  background: linear-gradient(135deg, var(--color-primary), #2563EB);
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-gold));
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 2px 16px rgba(59, 130, 246, 0.35);
+  box-shadow: 0 2px 16px var(--accent-cyan-glow);
   position: relative;
 }
 
@@ -133,20 +133,20 @@
 
 .navLink:hover {
   color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--accent-cyan-dim);
 }
 
 .navLinkActive {
   composes: navLink;
-  color: var(--color-primary);
-  background: rgba(59, 130, 246, 0.10);
+  color: var(--accent-cyan);
+  background: var(--accent-cyan-dim);
   border-left-color: var(--color-primary);
   font-weight: 600;
 }
 
 .navLinkActive:hover {
-  background: rgba(59, 130, 246, 0.14);
-  color: var(--color-primary);
+  background: rgba(0, 242, 255, 0.14);
+  color: var(--accent-cyan);
 }
 
 .navIcon {
@@ -169,14 +169,14 @@
 /* ─── Divider ───────────────────────────────────────── */
 .divider {
   height: 1px;
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--border-subtle);
   margin: 6px 14px;
 }
 
 /* ─── Bottom Section ────────────────────────────────── */
 .bottom {
   padding: 12px 10px 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -189,9 +189,9 @@
   gap: 10px;
   padding: 10px 14px;
   border-radius: var(--radius-md);
-  background: rgba(59, 130, 246, 0.08);
-  border: 1px solid rgba(59, 130, 246, 0.15);
-  color: var(--color-primary);
+  background: var(--accent-cyan-dim);
+  border: 1px solid rgba(0, 242, 255, 0.15);
+  color: var(--accent-cyan);
   font-size: 0.82rem;
   font-weight: 600;
   font-family: var(--font-inter);
@@ -202,9 +202,9 @@
 }
 
 .connectBroker:hover {
-  background: rgba(59, 130, 246, 0.15);
-  border-color: rgba(59, 130, 246, 0.3);
-  color: #60A5FA;
+  background: rgba(0, 242, 255, 0.15);
+  border-color: rgba(0, 242, 255, 0.3);
+  color: var(--accent-cyan);
 }
 
 .collapsed .connectBroker span {
@@ -229,7 +229,7 @@
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent-purple), var(--color-primary));
+  background: linear-gradient(135deg, var(--accent-gold), var(--accent-cyan));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -302,8 +302,8 @@
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--bg-sidebar);
+  border: 1px solid var(--border-light);
   color: var(--text-muted);
   display: flex;
   align-items: center;
@@ -314,10 +314,10 @@
 }
 
 .collapseToggle:hover {
-  background: var(--color-primary);
-  color: #fff;
-  border-color: var(--color-primary);
-  box-shadow: 0 0 12px rgba(59, 130, 246, 0.3);
+  background: var(--accent-cyan);
+  color: #0F172A;
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 12px var(--accent-cyan-glow);
 }
 
 /* ─── Responsive ────────────────────────────────────── */

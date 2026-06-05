@@ -24,7 +24,7 @@ import styles from './Sidebar.module.css';
 const primaryNav = [
   { icon: LayoutDashboard, label: 'Dashboard', href: '/dashboard' },
   { icon: BookOpen, label: 'Trade Journal', href: '/journal' },
-  { icon: FlaskConical, label: 'Backtesting', href: '/backtesting' },
+
   { icon: Brain, label: 'AI Reports', href: '/ai-reports' },
   { icon: Users, label: 'Traders Lounge', href: '/traders-lounge' },
 ];

@@ -13,6 +13,10 @@ function ParticleField() {
   const PARTICLE_COUNT = 1200;
   const CONNECTION_DISTANCE = 2.5;
 
+  const color1 = useMemo(() => new THREE.Color('#7C3AED'), []);
+  const color2 = useMemo(() => new THREE.Color('#10B981'), []);
+  const tempColor = useMemo(() => new THREE.Color(), []);
+
   // Generate initial particle positions
   const { positions, velocities } = useMemo(() => {
     const pos = new Float32Array(PARTICLE_COUNT * 3);
@@ -34,15 +38,15 @@ function ParticleField() {
     return { positions: pos, velocities: vel };
   }, []);
 
-  // Particle colors (cyan to gold gradient)
+  // Particle colors (violet to emerald gradient)
   const colors = useMemo(() => {
     const cols = new Float32Array(PARTICLE_COUNT * 3);
-    const cyan = new THREE.Color('#00f2ff');
-    const gold = new THREE.Color('#FFD700');
+    const violet = new THREE.Color('#7C3AED');
+    const emerald = new THREE.Color('#10B981');
     for (let i = 0; i < PARTICLE_COUNT; i++) {
       const i3 = i * 3;
       const mix = Math.random();
-      const c = new THREE.Color().lerpColors(cyan, gold, mix);
+      const c = new THREE.Color().lerpColors(violet, emerald, mix);
       cols[i3] = c.r;
       cols[i3 + 1] = c.g;
       cols[i3 + 2] = c.b;
@@ -136,13 +140,14 @@ function ParticleField() {
             linePos[idx + 5] = posArray[j3 + 2];
 
             const alpha = 1 - Math.sqrt(d) / CONNECTION_DISTANCE;
-            // Cyan color with fading alpha
-            lineCol[idx] = 0;
-            lineCol[idx + 1] = 0.95 * alpha;
-            lineCol[idx + 2] = 1 * alpha;
-            lineCol[idx + 3] = 1 * alpha;
-            lineCol[idx + 4] = 0.84 * alpha;
-            lineCol[idx + 5] = 0;
+            // Violet-to-emerald gradient line with fading alpha
+            tempColor.copy(color1).lerp(color2, alpha);
+            lineCol[idx] = tempColor.r * alpha;
+            lineCol[idx + 1] = tempColor.g * alpha;
+            lineCol[idx + 2] = tempColor.b * alpha;
+            lineCol[idx + 3] = tempColor.r * alpha;
+            lineCol[idx + 4] = tempColor.g * alpha;
+            lineCol[idx + 5] = tempColor.b * alpha;
             lineCount++;
           }
         }

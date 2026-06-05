@@ -72,17 +72,14 @@
 
 .gradeProfit {
   color: var(--color-profit);
-  text-shadow: 0 0 40px rgba(16, 185, 129, 0.45);
 }
 
 .gradeWarning {
   color: var(--color-warning);
-  text-shadow: 0 0 40px rgba(245, 158, 11, 0.45);
 }
 
 .gradeLoss {
   color: var(--color-loss);
-  text-shadow: 0 0 40px rgba(239, 68, 68, 0.45);
 }
 
 .scoreRow {

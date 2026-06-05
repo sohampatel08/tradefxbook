@@ -225,8 +225,7 @@
 }
 
 .avatarBtn:hover {
-  border-color: var(--accent-gold-glow);
-  box-shadow: 0 0 16px var(--accent-gold-glow);
+  border-color: var(--color-secondary);
 }
 
 /* ─── Responsive ────────────────────────────────────── */

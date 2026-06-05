@@ -18,10 +18,10 @@
 
   --accent-cyan: #7C3AED;
   --accent-cyan-dim: rgba(124, 58, 237, 0.10);
-  --accent-cyan-glow: rgba(124, 58, 237, 0.25);
+  --accent-cyan-glow: rgba(0, 0, 0, 0);
   --accent-gold: #10B981;
   --accent-gold-dim: rgba(16, 185, 129, 0.10);
-  --accent-gold-glow: rgba(16, 185, 129, 0.20);
+  --accent-gold-glow: rgba(0, 0, 0, 0);
   --accent-green: #10B981;
   --accent-green-dim: rgba(16, 185, 129, 0.12);
   --accent-red: #EF4444;
@@ -43,8 +43,8 @@
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.5);
   --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.6);
   --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.7);
-  --shadow-glow-cyan: 0 0 25px rgba(124, 58, 237, 0.12);
-  --shadow-glow-gold: 0 0 25px rgba(16, 185, 129, 0.10);
+  --shadow-glow-cyan: 0 4px 20px rgba(0, 0, 0, 0.4);
+  --shadow-glow-gold: 0 4px 20px rgba(0, 0, 0, 0.4);
 
   --glass-bg: rgba(18, 16, 36, 0.5);
   --glass-border: rgba(255, 255, 255, 0.08);
@@ -63,10 +63,10 @@
 
   --accent-cyan: #6D28D9;
   --accent-cyan-dim: rgba(109, 40, 217, 0.08);
-  --accent-cyan-glow: rgba(109, 40, 217, 0.12);
+  --accent-cyan-glow: rgba(0, 0, 0, 0);
   --accent-gold: #059669;
   --accent-gold-dim: rgba(5, 150, 105, 0.08);
-  --accent-gold-glow: rgba(5, 150, 105, 0.12);
+  --accent-gold-glow: rgba(0, 0, 0, 0);
   --accent-green: #059669;
   --accent-green-dim: rgba(5, 150, 105, 0.08);
   --accent-red: #DC2626;
@@ -88,8 +88,8 @@
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
   --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
   --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.10);
-  --shadow-glow-cyan: 0 0 25px rgba(109, 40, 217, 0.08);
-  --shadow-glow-gold: 0 0 25px rgba(5, 150, 105, 0.06);
+  --shadow-glow-cyan: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --shadow-glow-gold: 0 4px 16px rgba(0, 0, 0, 0.08);
 
   --glass-bg: rgba(255, 255, 255, 0.7);
   --glass-border: rgba(0, 0, 0, 0.08);
@@ -549,8 +549,8 @@ textarea.input-field {
 }
 
 @keyframes glow-pulse {
-  0%, 100% { box-shadow: 0 0 20px rgba(0, 242, 255, 0.10); }
-  50% { box-shadow: 0 0 40px rgba(0, 242, 255, 0.25), 0 0 60px rgba(255, 215, 0, 0.10); }
+  0%, 100% { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); }
+  50% { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4); }
 }
 
 @keyframes gradient-shift {
@@ -560,8 +560,8 @@ textarea.input-field {
 }
 
 @keyframes border-glow {
-  0%, 100% { border-color: var(--accent-cyan-dim); }
-  50% { border-color: var(--accent-gold-dim); }
+  0%, 100% { border-color: var(--border-subtle); }
+  50% { border-color: var(--border-medium); }
 }
 
 @keyframes skeleton-loading {

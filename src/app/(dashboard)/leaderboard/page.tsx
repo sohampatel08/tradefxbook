@@ -35,7 +35,7 @@ export default function LeaderboardPage() {
         {mockLeaderboard.slice(0, 3).map((entry, i) => (
           <div key={entry.userId} className={`${styles.podiumCard} ${i === 0 ? styles.gold : i === 1 ? styles.silver : styles.bronze}`} style={{ animationDelay: `${i * 0.1}s` }}>
             <div className={styles.podiumMedal}>{medalIcons[i]}</div>
-            <div className={styles.podiumAvatar} style={{ background: getColor(entry.displayName), boxShadow: i === 0 ? '0 0 30px rgba(255,215,0,0.3)' : 'none' }}>
+            <div className={styles.podiumAvatar} style={{ background: getColor(entry.displayName), boxShadow: i === 0 ? '0 0 30px var(--accent-gold-glow)' : 'none' }}>
               {getInitials(entry.displayName)}
             </div>
             <h4 className={styles.podiumName}>{entry.displayName}</h4>
@@ -68,7 +68,7 @@ export default function LeaderboardPage() {
               return (
                 <tr key={entry.userId} className={`animate-fade-in ${isUser ? styles.userRow : ''}`} style={{ animationDelay: `${i * 0.05}s` }}>
                   <td>
-                    <span className={styles.rankBadge} style={{ background: i < 3 ? ['rgba(255,215,0,0.15)', 'rgba(192,192,192,0.15)', 'rgba(205,127,50,0.15)'][i] : 'transparent', color: i < 3 ? ['#FFD700', '#C0C0C0', '#CD7F32'][i] : 'var(--text-muted)' }}>
+                    <span className={styles.rankBadge} style={{ background: i < 3 ? ['var(--accent-gold-dim)', 'rgba(192,192,192,0.15)', 'rgba(205,127,50,0.15)'][i] : 'transparent', color: i < 3 ? ['var(--accent-gold)', '#C0C0C0', '#CD7F32'][i] : 'var(--text-muted)' }}>
                       #{entry.rank}
                     </span>
                   </td>

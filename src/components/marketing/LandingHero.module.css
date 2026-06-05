@@ -181,7 +181,7 @@
   background: rgba(15, 23, 42, 0.6);
   border: 1px solid var(--border-light);
   border-radius: var(--radius-xl);
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), 0 0 50px rgba(59, 130, 246, 0.15);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), 0 0 50px var(--color-primary-glow);
   padding: 10px;
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);

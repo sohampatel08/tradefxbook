@@ -7,7 +7,7 @@
   background: var(--bg-surface);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: 22px 24px;
   overflow: hidden;
@@ -37,27 +37,27 @@
 }
 
 .neutralGlow::before {
-  background: linear-gradient(90deg, var(--color-primary), var(--accent-purple));
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
 }
 
-/* Hover glow variations — activated by JS className toggle via Framer onHoverStart */
+/* Hover glow variations */
 .card:hover::before {
   opacity: 1;
 }
 
 .card:hover.profitGlow {
-  border-color: rgba(16, 185, 129, 0.18);
-  box-shadow: 0 8px 32px rgba(16, 185, 129, 0.08);
+  border-color: var(--color-profit);
+  box-shadow: 0 8px 32px var(--color-profit-dim);
 }
 
 .card:hover.lossGlow {
-  border-color: rgba(239, 68, 68, 0.18);
-  box-shadow: 0 8px 32px rgba(239, 68, 68, 0.08);
+  border-color: var(--color-loss);
+  box-shadow: 0 8px 32px var(--color-loss-dim);
 }
 
 .card:hover.neutralGlow {
-  border-color: rgba(59, 130, 246, 0.18);
-  box-shadow: 0 8px 32px rgba(59, 130, 246, 0.08);
+  border-color: var(--color-primary);
+  box-shadow: 0 8px 32px var(--color-primary-dim);
 }
 
 /* ─── Header Row (Icon + Title) ─────────────────────── */
@@ -89,19 +89,19 @@
 
 .iconProfit {
   composes: iconWrap;
-  background: rgba(16, 185, 129, 0.10);
+  background: var(--color-profit-dim);
   color: var(--color-profit);
 }
 
 .iconLoss {
   composes: iconWrap;
-  background: rgba(239, 68, 68, 0.10);
+  background: var(--color-loss-dim);
   color: var(--color-loss);
 }
 
 .iconNeutral {
   composes: iconWrap;
-  background: rgba(59, 130, 246, 0.10);
+  background: var(--color-primary-dim);
   color: var(--color-primary);
 }
 

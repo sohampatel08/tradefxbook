@@ -37,8 +37,8 @@ function ParticleField() {
   // Particle colors (cyan to gold gradient)
   const colors = useMemo(() => {
     const cols = new Float32Array(PARTICLE_COUNT * 3);
-    const cyan = new THREE.Color('#3DDAD7');
-    const gold = new THREE.Color('#BFA572');
+    const cyan = new THREE.Color('#00f2ff');
+    const gold = new THREE.Color('#FFD700');
     for (let i = 0; i < PARTICLE_COUNT; i++) {
       const i3 = i * 3;
       const mix = Math.random();

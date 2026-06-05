@@ -8,20 +8,20 @@
 /* ─── Dark Theme (Default) ─────────────────────────── */
 [data-theme="dark"],
 :root {
-  --bg-primary: #1A1F2C;
-  --bg-secondary: rgba(26, 31, 44, 0.65);
-  --bg-tertiary: #232B3C;
-  --bg-card: rgba(26, 31, 44, 0.55);
-  --bg-card-hover: rgba(35, 43, 60, 0.75);
+  --bg-primary: #080B16;
+  --bg-secondary: rgba(15, 22, 41, 0.65);
+  --bg-tertiary: #0F1629;
+  --bg-card: rgba(15, 22, 41, 0.55);
+  --bg-card-hover: rgba(20, 30, 55, 0.75);
   --bg-input: rgba(0, 0, 0, 0.35);
-  --bg-sidebar: #131722;
+  --bg-sidebar: #060A14;
 
-  --accent-cyan: #3DDAD7;
-  --accent-cyan-dim: rgba(61, 218, 215, 0.10);
-  --accent-cyan-glow: rgba(61, 218, 215, 0.25);
-  --accent-gold: #BFA572;
-  --accent-gold-dim: rgba(191, 165, 114, 0.10);
-  --accent-gold-glow: rgba(191, 165, 114, 0.20);
+  --accent-cyan: #00f2ff;
+  --accent-cyan-dim: rgba(0, 242, 255, 0.10);
+  --accent-cyan-glow: rgba(0, 242, 255, 0.25);
+  --accent-gold: #FFD700;
+  --accent-gold-dim: rgba(255, 215, 0, 0.10);
+  --accent-gold-glow: rgba(255, 215, 0, 0.20);
   --accent-green: #10B981;
   --accent-green-dim: rgba(16, 185, 129, 0.12);
   --accent-red: #EF4444;
@@ -30,43 +30,43 @@
   --accent-yellow-dim: rgba(245, 158, 11, 0.12);
   --accent-purple: #A855F7;
 
-  --text-primary: #E0E0E0;
-  --text-secondary: #B0B7C3;
-  --text-muted: #7A8599;
-  --text-inverse: #1A1F2C;
+  --text-primary: #E2E8F0;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --text-inverse: #0F172A;
 
   --border-subtle: rgba(255, 255, 255, 0.06);
   --border-light: rgba(255, 255, 255, 0.12);
   --border-medium: rgba(255, 255, 255, 0.20);
-  --border-focus: rgba(61, 218, 215, 0.5);
+  --border-focus: rgba(0, 242, 255, 0.5);
 
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.5);
   --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.6);
   --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.7);
-  --shadow-glow-cyan: 0 0 25px rgba(61, 218, 215, 0.12);
-  --shadow-glow-gold: 0 0 25px rgba(191, 165, 114, 0.10);
+  --shadow-glow-cyan: 0 0 25px rgba(0, 242, 255, 0.12);
+  --shadow-glow-gold: 0 0 25px rgba(255, 215, 0, 0.10);
 
-  --glass-bg: rgba(26, 31, 44, 0.5);
+  --glass-bg: rgba(15, 22, 41, 0.5);
   --glass-border: rgba(255, 255, 255, 0.08);
   --glass-blur: 16px;
 }
 
 /* ─── Light Theme ──────────────────────────────────── */
 [data-theme="light"] {
-  --bg-primary: #FDFDFD;
-  --bg-secondary: rgba(243, 244, 246, 0.85);
+  --bg-primary: #F1F5F9;
+  --bg-secondary: rgba(241, 245, 249, 0.85);
   --bg-tertiary: #FFFFFF;
   --bg-card: rgba(255, 255, 255, 0.85);
   --bg-card-hover: rgba(255, 255, 255, 1);
-  --bg-input: rgba(243, 244, 246, 0.7);
+  --bg-input: rgba(241, 245, 249, 0.7);
   --bg-sidebar: #FFFFFF;
 
-  --accent-cyan: #1F2A38;
-  --accent-cyan-dim: rgba(31, 42, 56, 0.08);
-  --accent-cyan-glow: rgba(31, 42, 56, 0.15);
-  --accent-gold: #BFA572;
-  --accent-gold-dim: rgba(191, 165, 114, 0.08);
-  --accent-gold-glow: rgba(191, 165, 114, 0.12);
+  --accent-cyan: #0891B2;
+  --accent-cyan-dim: rgba(8, 145, 178, 0.08);
+  --accent-cyan-glow: rgba(8, 145, 178, 0.15);
+  --accent-gold: #B8860B;
+  --accent-gold-dim: rgba(184, 134, 11, 0.08);
+  --accent-gold-glow: rgba(184, 134, 11, 0.12);
   --accent-green: #059669;
   --accent-green-dim: rgba(5, 150, 105, 0.08);
   --accent-red: #DC2626;
@@ -75,21 +75,21 @@
   --accent-yellow-dim: rgba(217, 119, 6, 0.08);
   --accent-purple: #7C3AED;
 
-  --text-primary: #1A2A38;
-  --text-secondary: #334E68;
-  --text-muted: #627D98;
-  --text-inverse: #FDFDFD;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #94A3B8;
+  --text-inverse: #F8FAFC;
 
   --border-subtle: rgba(0, 0, 0, 0.06);
   --border-light: rgba(0, 0, 0, 0.10);
   --border-medium: rgba(0, 0, 0, 0.18);
-  --border-focus: rgba(31, 42, 56, 0.5);
+  --border-focus: rgba(8, 145, 178, 0.5);
 
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
   --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
   --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.10);
-  --shadow-glow-cyan: 0 0 25px rgba(31, 42, 56, 0.08);
-  --shadow-glow-gold: 0 0 25px rgba(191, 165, 114, 0.06);
+  --shadow-glow-cyan: 0 0 25px rgba(8, 145, 178, 0.08);
+  --shadow-glow-gold: 0 0 25px rgba(184, 134, 11, 0.06);
 
   --glass-bg: rgba(255, 255, 255, 0.7);
   --glass-border: rgba(0, 0, 0, 0.08);

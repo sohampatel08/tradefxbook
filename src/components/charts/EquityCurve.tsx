@@ -2,7 +2,6 @@
 
 import { useState, useMemo, useRef, useEffect, useCallback } from 'react';
 import { motion } from 'framer-motion';
-import { useTheme } from '@/components/common/ThemeProvider';
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -96,7 +95,6 @@ export default function EquityCurve({
 }: EquityCurveProps) {
   const [timeframe, setTimeframe] = useState<Timeframe>(defaultTimeframe);
   const chartRef = useRef<ChartJS<'line'>>(null);
-  const { theme } = useTheme();
 
   const sourceData = data && data.length > 0 ? data : MOCK_DATA;
   const filtered = useMemo(() => filterByTimeframe(sourceData, timeframe), [sourceData, timeframe]);
@@ -118,53 +116,45 @@ export default function EquityCurve({
   /* ─── Build gradient ref ──────────────────────────── */
   const createGradient = useCallback((ctx: CanvasRenderingContext2D, chartArea: { top: number; bottom: number }) => {
     const gradient = ctx.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
-    const primary = typeof window !== 'undefined'
-      ? (getComputedStyle(document.documentElement).getPropertyValue('--color-primary').trim() || '#3DDAD7')
-      : '#3DDAD7';
     if (isPositive) {
-      gradient.addColorStop(0, primary + '33');
-      gradient.addColorStop(0.6, primary + '0d');
-      gradient.addColorStop(1, primary + '00');
+      gradient.addColorStop(0, 'rgba(59, 130, 246, 0.20)');
+      gradient.addColorStop(0.6, 'rgba(59, 130, 246, 0.05)');
+      gradient.addColorStop(1, 'rgba(59, 130, 246, 0.00)');
     } else {
       gradient.addColorStop(0, 'rgba(239, 68, 68, 0.20)');
       gradient.addColorStop(0.6, 'rgba(239, 68, 68, 0.05)');
       gradient.addColorStop(1, 'rgba(239, 68, 68, 0.00)');
     }
     return gradient;
-  }, [isPositive, theme]);
+  }, [isPositive]);
 
   /* ─── Chart.js Data ───────────────────────────────── */
-  const chartData: ChartData<'line'> = useMemo(() => {
-    const primary = typeof window !== 'undefined'
-      ? (getComputedStyle(document.documentElement).getPropertyValue('--color-primary').trim() || '#3DDAD7')
-      : '#3DDAD7';
-    return {
-      labels: filtered.map((p) => {
-        const d = new Date(p.date + 'T12:00:00');
-        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-      }),
-      datasets: [
-        {
-          data: filtered.map((p) => p.balance),
-          borderColor: isPositive ? primary : '#EF4444',
-          borderWidth: 2,
-          tension: 0.4,
-          fill: true,
-          backgroundColor: (context: { chart: ChartJS }) => {
-            const { chart } = context;
-            const { ctx, chartArea } = chart;
-            if (!chartArea) return 'transparent';
-            return createGradient(ctx, chartArea);
-          },
-          pointRadius: 0,
-          pointHoverRadius: 6,
-          pointHoverBackgroundColor: isPositive ? primary : '#EF4444',
-          pointHoverBorderColor: '#ffffff',
-          pointHoverBorderWidth: 2,
+  const chartData: ChartData<'line'> = useMemo(() => ({
+    labels: filtered.map((p) => {
+      const d = new Date(p.date + 'T12:00:00');
+      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    }),
+    datasets: [
+      {
+        data: filtered.map((p) => p.balance),
+        borderColor: isPositive ? '#3B82F6' : '#EF4444',
+        borderWidth: 2,
+        tension: 0.4,
+        fill: true,
+        backgroundColor: (context: { chart: ChartJS }) => {
+          const { chart } = context;
+          const { ctx, chartArea } = chart;
+          if (!chartArea) return 'transparent';
+          return createGradient(ctx, chartArea);
         },
-      ],
-    };
-  }, [filtered, isPositive, createGradient, theme]);
+        pointRadius: 0,
+        pointHoverRadius: 6,
+        pointHoverBackgroundColor: isPositive ? '#3B82F6' : '#EF4444',
+        pointHoverBorderColor: '#ffffff',
+        pointHoverBorderWidth: 2,
+      },
+    ],
+  }), [filtered, isPositive, createGradient]);
 
   /* ─── Chart.js Options ────────────────────────────── */
   const chartOptions: ChartOptions<'line'> = useMemo(() => ({

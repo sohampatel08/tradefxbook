@@ -34,20 +34,20 @@
   gap: 8px;
   padding: 10px 22px;
   border-radius: var(--radius-md);
-  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  background: linear-gradient(135deg, var(--color-primary), #2563EB);
   color: #fff;
   font-family: var(--font-inter);
   font-size: 0.85rem;
   font-weight: 600;
   border: none;
   cursor: pointer;
-  box-shadow: 0 2px 12px var(--color-primary-glow);
+  box-shadow: 0 2px 12px rgba(59, 130, 246, 0.3);
   transition: box-shadow 0.2s ease, transform 0.2s ease;
   white-space: nowrap;
 }
 
 .logBtn:hover {
-  box-shadow: 0 4px 20px var(--color-primary-glow);
+  box-shadow: 0 4px 20px rgba(59, 130, 246, 0.45);
   transform: translateY(-1px);
 }
 

@@ -88,7 +88,7 @@
   background: var(--color-primary-dim);
   border-color: var(--color-primary);
   color: var(--color-primary);
-  box-shadow: 0 0 10px var(--color-primary-glow);
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.15);
 }
 
 .stepTitle {
@@ -226,14 +226,13 @@
   font-weight: 600;
   font-size: 0.95rem;
   cursor: pointer;
-  box-shadow: 0 4px 14px var(--color-primary-glow);
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.3);
   transition: all var(--transition-fast);
 }
 
 .actionBtn:hover {
-  background: var(--color-secondary);
-  box-shadow: 0 6px 20px var(--color-secondary-glow);
-  color: var(--text-inverse);
+  background: #2563EB;
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.45);
   transform: translateY(-1px);
 }
 

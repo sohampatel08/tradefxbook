@@ -31,7 +31,7 @@ const FEATURES: FeatureItem[] = [
     screenshotUrl: 'https://lh3.googleusercontent.com/aida/ADBb0ugfuPwyIkhfxqDr1nAlv4-y_nhK8sUZy5Roq9zRRZc2rjxckhGLqmEuwGt5JHzeWSr-k4pDcyNQ0IKbJsgguTnBdkI9iEiSEamV5QzLP-5QZDMmYYCsT-uzQh6SaKplXkKKZd1-jbOAyS9Yqb7EAYaPq81oHjaVi732HkK-aPL5m5LbSJCJPfPePAaXUhF0y-5zxepfoYBFPsPWfgkk6R_sRBir73J7t7MqdNDj0STqzflz726tQVweDcCF',
     gridSpan: 'span-2-2',
     badge: 'Core Platform',
-    accent: 'var(--color-primary)',
+    accent: 'var(--accent-cyan)',
     mockComponent: (
       <div className={styles.mockChart}>
         <div className={styles.mockChartHeader}>
@@ -43,7 +43,7 @@ const FEATURES: FeatureItem[] = [
             <div 
               key={i} 
               className={styles.mockBar} 
-              style={{ height: `${h}%`, background: i === 6 ? 'var(--color-primary)' : 'rgba(59, 130, 246, 0.2)' }} 
+              style={{ height: `${h}%`, background: i === 6 ? 'var(--color-primary)' : 'var(--accent-cyan-glow)' }} 
             />
           ))}
         </div>
@@ -58,7 +58,7 @@ const FEATURES: FeatureItem[] = [
     icon: <BookOpen size={20} />,
     screenshotUrl: 'https://lh3.googleusercontent.com/aida/ADBb0uj5tfckngixNsTQUskRV8aS3-cAtlRlEQ2yz7lYu7C_ZRAwG1lz1pHh3wpNAAxuKUYVvJoKNi76hBQtDzlZ2b5HQcwcJv175kuqHW6KIQQV5rYfhE3nrQBOsdRFdi3WtFhIl1jHoF3dyWTmHYBmEOSOkvziwmWOXf9WP3Q_Uti0wMJkdAGqqGXfyXZ8nbn4PPycjQTq9eiQjw96uC1qJPB5RmYAfOq-L4kgQKjTc9aCx62ZM7VPntBcO9g',
     gridSpan: 'span-2-1',
-    accent: 'var(--color-secondary)',
+    accent: 'var(--accent-gold)',
     mockComponent: (
       <div className={styles.mockEmotions}>
         <span className={styles.emotionPill} style={{ background: 'var(--accent-green-dim)', color: 'var(--accent-green)' }}>Calm</span>
@@ -76,7 +76,7 @@ const FEATURES: FeatureItem[] = [
     screenshotUrl: 'https://lh3.googleusercontent.com/aida/ADBb0uiSQFJ6rlqurAYx1nekVOx3-8r68Y3cyb5rLNG_FteDerDUPoxf5ST4gM9ipPNYSF9CGMeXW-CqgoQXok80916p0eGTrRiVTIp_5adBLLCvtDXd2bVjwP9OXQc6wLkhjv3u0gcQwetUMBLg6EJ_jAtYW7A6X74l6UpeI-B6jAr1yDOcqCPiCmTgbfqH3QFpAvUUaIvu3Y6hTbjRuUL4vLYWgOPY98ZT8VwAkAkyv90eXvNpfNIzamG5FfLr',
     gridSpan: 'span-1-2',
     badge: 'Popular',
-    accent: 'var(--accent-green)',
+    accent: 'var(--accent-gold)',
     mockComponent: (
       <div className={styles.mockGrade}>
         <div className={styles.gradeCircle}>A-</div>
@@ -92,7 +92,7 @@ const FEATURES: FeatureItem[] = [
     icon: <Zap size={20} />,
     screenshotUrl: 'https://lh3.googleusercontent.com/aida/ADBb0uhQzV_502Q-kyvZMaz9RB5Xc37_3BUxnASYHrv-DRdbStnv9jokl46PU2106gmRe7Xef2NspAn1Bgo0-FWVX6SvCMiFcdJd-uLWAMWd0zohZiPbvq5_m1sd8GoBo6vO5j6fzbfdZr5pSIJaNqZTzsUjpBXxfZvLK3UkaBe22Bgd8tBfNhIfvVeFBsg7wNJSvC_8Y6X2Lrq2_vKy2bOwDf8UeODY2zPMl0EOrrjRIQEG8OCKFK5VFfjGh28',
     gridSpan: 'span-1-1',
-    accent: 'var(--color-primary)'
+    accent: 'var(--accent-cyan)'
   },
   {
     id: 5,
@@ -102,11 +102,11 @@ const FEATURES: FeatureItem[] = [
     icon: <Users size={20} />,
     screenshotUrl: 'https://lh3.googleusercontent.com/aida/ADBb0uhW2im6qj2wyOoViKEewTTs68d_NvlzIDOvuKm6gX-mu9mNzNW8U1JhEH0YYPDC2qlG1RIrUvAxw5gybX5x0ZXUQLJgqcN9ydEubvGydiXbsS8ewIjKYW9nJ-qdtai009BhQ6VJpMADe_V_YeAyLDm9j_q3pjrbEN29r4yKqdtKSWDhaVoXL8yDNxvwf_d2kFnAfYjt_HRQ2RfGRvPePIOo46yuGp9VpHGZ6HeDhus3V9Y2WOeS4F4-nvO7',
     gridSpan: 'span-2-1',
-    accent: 'var(--color-primary)',
+    accent: 'var(--accent-gold)',
     mockComponent: (
       <div className={styles.mockChat}>
         <div className={styles.chatBubble}>Gold testing $2,420...</div>
-        <div className={styles.chatBubbleRight}>Scaling in now.</div>
+        <div className={styles.chatBubbleRight} style={{ background: 'var(--accent-gold-dim)', borderColor: 'var(--accent-gold-glow)', color: 'var(--text-primary)' }}>Scaling in now.</div>
       </div>
     )
   },
@@ -118,7 +118,7 @@ const FEATURES: FeatureItem[] = [
     icon: <Award size={20} />,
     screenshotUrl: 'https://lh3.googleusercontent.com/aida/ADBb0uihLaPyJGqFv_3WG9-7e0cWV--B6SRmcpC2P_95ns1bjdByGVrMQldeb9Ctf-Xgk4I-STXpZnq7P7C2DJ6R2O3F8LE8nZKBw8xR6U5mh-gO1hv3sqy7KCOt06xqH-HYIdH9jCiNg0SBUh8_XRko8CGHIpVQzOm0VNFhlpmfhYwnz83xE-7zCjqnvp2mlO3bco1ldnyC-STPyDIsADzyIL6fhltkh7uqda0CXUtPH28y9fKFgFUbwHpZzGkp',
     gridSpan: 'span-1-1',
-    accent: 'var(--color-secondary)'
+    accent: 'var(--accent-gold)'
   },
   {
     id: 8,
@@ -128,7 +128,7 @@ const FEATURES: FeatureItem[] = [
     icon: <Calendar size={20} />,
     screenshotUrl: 'https://lh3.googleusercontent.com/aida/ADBb0ujIW9QFdjzua6b0xtdIO4-Aag5XmbetWiLxKQN_-VC6RU0ChoeDHKAJSXgQ7zXJMdMpPS4XrkQStesZVQfwRqaYTXEzYb3z2OToOjrpPfr9mGHtpZB1yc___5tM_2CPm47XskQTJ4UGo2vNN4xtv42Lp-UZD6Iu4t6GPW7PLd7tJITLF1UQWDHsy9wMD8hIw0oYDZ0m31UkJGd6IFiiq2l4d9TmHijWkaIIg3x5L0PjS_DOhKjeOcLBJ5VN',
     gridSpan: 'span-1-1',
-    accent: 'var(--color-loss)'
+    accent: 'var(--accent-cyan)'
   },
   {
     id: 9,
@@ -139,7 +139,7 @@ const FEATURES: FeatureItem[] = [
     screenshotUrl: 'https://lh3.googleusercontent.com/aida/ADBb0uhuEUZvj0XfZjEuHN7C35hG1Np120a6zHA39wJqCUtyoQdwLmn4xl9G6fMDq4rkOslHfIfyUPlm4fZUMv6AebcQCVcExRYfdq4mQyWISpynLBiPaDeKkUTj7Lxf6_cPhCHYqLD0hwXGeI1TJauLyaEq_uLbQx0BJJwzXDp3W4ECLekrNmwlPGkWsOYbueiWhjbBYmcuf0Z64H6T3zSYraXc9gqQ2qZ8Vf15h2CJ5dVowS10l7nnXmSYGEz3',
     gridSpan: 'span-2-1',
     badge: 'Exclusive',
-    accent: 'var(--color-loss)',
+    accent: 'var(--accent-red)',
     mockComponent: (
       <div className={styles.mockShield}>
         <AlertTriangle size={18} className={styles.warningGlow} />
@@ -155,31 +155,30 @@ const FEATURES: FeatureItem[] = [
     icon: <Eye size={20} />,
     screenshotUrl: 'https://lh3.googleusercontent.com/aida/ADBb0ugmwnCDFoBLfHl0rHZn59r24H7O8uRJBs606SPYapOzgNruI2HnfU8VcPz98F-ZULMqIk7uk-zCyw3H-1n2mgamUxKURpUJdlH-T6tBB4s9F5ynx7SUTWFCOI-xBg6HqH-ilZek6dnWcjQZVv55GaPntOAKc8XahXgLKv4_TQNa_jRR7yJ5jtULwR3cHS4b3Yq3SCKkbxT-D2SQuGRJHnKVIHNZ6BKilj6NDWYkAiy0dFMeel88OcFndWE',
     gridSpan: 'span-1-1',
-    accent: 'var(--color-primary)'
+    accent: 'var(--accent-cyan)'
   }
 ];
 
 const containerVariants = {
-  hidden: { opacity: 0 },
+  hidden: {},
   visible: {
-    opacity: 1,
     transition: {
-      staggerChildren: 0.05
-    }
-  }
+      staggerChildren: 0.05,
+    },
+  },
 };
 
 const cardVariants = {
-  hidden: { y: 24, opacity: 0 },
+  hidden: { opacity: 0, y: 30 },
   visible: {
-    y: 0,
     opacity: 1,
+    y: 0,
     transition: {
       type: 'spring' as const,
-      stiffness: 260,
-      damping: 24
-    }
-  }
+      stiffness: 120,
+      damping: 18,
+    },
+  },
 };
 
 export default function BentoGrid() {
@@ -200,15 +199,18 @@ export default function BentoGrid() {
         variants={containerVariants}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, margin: '-60px' }}
+        viewport={{ once: true, margin: "-100px" }}
       >
         {FEATURES.map((feat) => (
           <motion.div
             key={feat.id}
+            variants={cardVariants}
             className={`${styles.bentoCard} ${styles[feat.gridSpan]}`}
             onClick={() => setSelectedFeature(feat)}
-            variants={cardVariants}
-            whileHover={{ y: -6, scale: 1.01 }}
+            whileHover={{ 
+              y: -6,
+              transition: { type: 'spring' as const, stiffness: 350, damping: 25 }
+            }}
             style={{ '--accent-color': feat.accent } as React.CSSProperties}
           >
             {/* Card Accent Glow */}

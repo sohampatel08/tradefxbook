@@ -6,7 +6,7 @@
   background: var(--bg-surface);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: var(--radius-lg);
   padding: 1.5rem;
   position: relative;
@@ -24,7 +24,7 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    var(--color-primary-glow) 50%,
+    rgba(59, 130, 246, 0.2) 50%,
     transparent 100%
   );
   pointer-events: none;
@@ -67,7 +67,7 @@
   padding: 3px;
   background: var(--bg-elevated);
   border-radius: var(--radius-md);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .tfBtn {
@@ -93,8 +93,8 @@
 .tfBtnActive {
   composes: tfBtn;
   background: var(--color-primary);
-  color: var(--text-inverse);
-  box-shadow: 0 2px 8px var(--color-primary-glow);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
 }
 
 .tfBtnActive:hover {

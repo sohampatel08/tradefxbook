@@ -30,7 +30,7 @@
   height: 3px;
 }
 
-.gold::before { background: linear-gradient(90deg, var(--accent-gold), #D4AF37); }
+.gold::before { background: linear-gradient(90deg, #FFD700, #FFA500); }
 .silver::before { background: linear-gradient(90deg, #C0C0C0, #E0E0E0); }
 .bronze::before { background: linear-gradient(90deg, #CD7F32, #B87333); }
 

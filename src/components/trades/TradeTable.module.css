@@ -84,13 +84,13 @@
 .badgeLong {
   background: var(--color-primary-dim);
   color: var(--color-primary);
-  border: 1px solid var(--color-primary-glow);
+  border: 1px solid rgba(59, 130, 246, 0.2);
 }
 
 .badgeShort {
   background: var(--color-warning-dim);
   color: var(--color-warning);
-  border: 1px solid var(--color-warning-dim);
+  border: 1px solid rgba(245, 158, 11, 0.2);
 }
 
 /* Net P&L Color Logic */

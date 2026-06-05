@@ -42,6 +42,13 @@ export default function MetricCard({
       ? styles.iconNeutral
       : styles.iconLoss;
 
+  // Determine hover border class
+  const borderHoverClass = isProfit
+    ? styles.borderProfit
+    : trend === 0
+      ? styles.borderNeutral
+      : styles.borderLoss;
+
   const isPositive = trend >= 0;
 
   return (
@@ -52,6 +59,8 @@ export default function MetricCard({
       whileHover={{ y: -4, scale: 1.01 }}
       transition={{ type: 'spring' as const, stiffness: 300, damping: 24 }}
     >
+      {/* Animated gradient border on hover */}
+      <div className={`${styles.borderHover} ${borderHoverClass}`} />
       {/* Header: title + icon */}
       <div className={styles.header}>
         <span className={styles.title}>{title}</span>

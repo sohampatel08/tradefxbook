@@ -1,0 +1,27 @@
+.outerCursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-primary);
+  pointer-events: none;
+  z-index: 99999;
+  will-change: transform;
+  transform-origin: center;
+}
+
+.innerCursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  pointer-events: none;
+  z-index: 100000;
+  will-change: transform;
+  transform-origin: center;
+}

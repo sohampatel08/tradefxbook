@@ -786,3 +786,10 @@ textarea.input-field {
 .gold-glow {
   box-shadow: var(--shadow-glow-gold);
 }
+
+/* ─── Custom Cursor Utility ─────────────────────────── */
+@media (pointer: fine) {
+  body, a, button, input, select, textarea, [role="button"], [class*="bentoCard"], [class*="closeBtn"], [class*="toggle"] {
+    cursor: none !important;
+  }
+}

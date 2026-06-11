@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { AuthProvider } from '@/lib/firebase/AuthContext';
 import { ThemeProvider } from '@/components/common/ThemeProvider';
+import CustomCursor from '@/components/common/CustomCursor';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <ThemeProvider>
           <AuthProvider>
+            <CustomCursor />
             {children}
           </AuthProvider>
         </ThemeProvider>
